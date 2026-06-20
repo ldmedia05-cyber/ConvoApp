@@ -1,0 +1,42 @@
+{
+  "productName": "SiteSmith",
+  "version": "0.1.0",
+  "identifier": "com.sitesmith.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "SiteSmith",
+        "width": 1000,
+        "height": 760,
+        "minWidth": 760,
+        "minHeight": 580,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "Convert Lovable/GitHub exports into static Vite + React sites.",
+    "longDescription": "SiteSmith turns a Lovable/GitHub export ZIP into a clean, editable, free-to-deploy static Vite + React + Tailwind site, detects missing images and writes a ready-to-paste Lovable prompt.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {}
+}

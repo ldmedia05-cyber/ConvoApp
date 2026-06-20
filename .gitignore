@@ -1,0 +1,25 @@
+# Node / frontend
+node_modules
+dist
+dist-ssr
+*.local
+
+# Rust / Cargo
+target
+**/target
+
+# Tauri generated (mobile projects, build artifacts)
+src-tauri/gen
+src-tauri/target
+
+# Env / secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+.vscode
+.idea
+*.log
+npm-debug.log*

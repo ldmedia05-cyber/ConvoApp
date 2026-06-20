@@ -1,0 +1,60 @@
+name: CI
+
+# Fast checks that don't require the full desktop toolchain:
+# - the conversion engine's unit + integration tests
+# - the desktop UI type-check & build
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  core-engine:
+    name: Core engine (cargo test)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - name: Test the conversion engine
+        run: cargo test -p sitesmith-core --all-targets
+
+  frontend:
+    name: Desktop UI (type-check + build)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+
+  build-smoke:
+    name: Desktop build smoke test
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libgtk-3-dev \
+            libssl-dev
+      - run: npm install
+      - name: Build the Tauri app (no bundling)
+        run: npm run tauri build -- --no-bundle
