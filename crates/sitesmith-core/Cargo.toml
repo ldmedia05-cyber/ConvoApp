@@ -1,0 +1,31 @@
+[package]
+name = "sitesmith-core"
+description = "SiteSmith conversion engine: turns Lovable/GitHub export ZIPs into clean static Vite + React + Tailwind sites."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "sitesmith_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sitesmith"
+path = "src/bin/sitesmith.rs"
+
+[dependencies]
+zip = { version = "2.2", default-features = false, features = ["deflate", "time"] }
+walkdir = "2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1.10"
+once_cell = "1"
+anyhow = "1"
+thiserror = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+ureq = { version = "2.10", default-features = false, features = ["tls"] }
+
+[dev-dependencies]
+tempfile = "3"
